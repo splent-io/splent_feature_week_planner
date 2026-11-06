@@ -1,0 +1,45 @@
+{% extends "calendars_base.html" %}
+{% block title %}Agenda{% endblock %}
+{% block contenedor_class %}contenedor-ancho{% endblock %}
+{% block head %}<link rel="stylesheet" href="{{ url_for('week_planner.assets', subfolder='css', filename='semana.css') }}">{% endblock %}
+{% block content %}
+<div class="cabecera">
+  <h1 class="semana-mes">{{ meses }} <span class="semana-anio">{{ anio_semana }}</span></h1>
+  <div class="cabecera-acciones">
+    <span class="estado-guardado" aria-live="polite"></span>
+    {% if anterior %}<a class="btn btn-sec" href="{{ anterior }}" title="Semana anterior" aria-label="Semana anterior">‹</a>{% endif %}
+    {# Desplegable de la semana: un mes con flechas, y cada fila es una semana que se puede elegir #}
+    <details class="desplegable" {% if sel_semana.abierto %}open{% endif %}>
+      <summary class="btn btn-sec">Semana {{ numero }} · {{ rango }}<span class="desplegable-flecha" aria-hidden="true">▾</span></summary>
+      <div class="desplegable-panel">
+        <div class="panel-cabecera">
+          {% if sel_semana.anterior %}<a class="panel-flecha" href="{{ sel_semana.anterior }}" aria-label="Mes anterior">‹</a>{% else %}<span></span>{% endif %}
+          <strong>{{ sel_semana.titulo }}</strong>
+          {% if sel_semana.siguiente %}<a class="panel-flecha" href="{{ sel_semana.siguiente }}" aria-label="Mes siguiente">›</a>{% else %}<span></span>{% endif %}
+        </div>
+        <div class="panel-fila panel-dias" aria-hidden="true"><span>Sem</span>{% for i in sel_semana.iniciales %}<span>{{ i }}</span>{% endfor %}</div>
+        {% for f in sel_semana.filas %}
+        <a class="panel-fila{% if f.actual %} actual{% endif %}" href="{{ f.url }}" aria-label="Semana {{ f.numero }}"{% if f.actual %} aria-current="true"{% endif %}>
+          <span class="panel-numero">{{ f.numero }}</span>{% for d in f.dias %}<span class="{% if d.otro_mes %}otro-mes{% endif %}{% if d.hoy %} hoy{% endif %}">{{ d.numero }}</span>{% endfor %}
+        </a>
+        {% endfor %}
+        <a class="panel-hoy" href="{{ url_for('week_planner.semana') }}">Hoy</a>
+      </div>
+    </details>
+    {% if siguiente %}<a class="btn btn-sec" href="{{ siguiente }}" title="Semana siguiente" aria-label="Semana siguiente">›</a>{% endif %}
+  </div>
+</div>
+
+{# Un formulario por día: el texto se guarda solo al dejar de escribir (semana.js) #}
+<div class="semana">
+  {% for c in columnas %}
+  <form method="post" action="{{ c.guardar }}" class="semana-dia{% if c.hoy %} semana-hoy{% endif %}">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label class="semana-dia-cabecera" for="dia-{{ c.fecha }}"><span class="semana-dia-nombre">{{ c.nombre }}</span> <span class="semana-dia-numero">{{ c.fecha.day }}</span></label>
+    <textarea id="dia-{{ c.fecha }}" name="texto" maxlength="{{ maximo }}">{{ c.texto }}</textarea>
+    <noscript><button class="btn btn-sec" type="submit">Guardar</button></noscript>
+  </form>
+  {% endfor %}
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('week_planner.assets', subfolder='js', filename='semana.js') }}"></script>{% endblock %}

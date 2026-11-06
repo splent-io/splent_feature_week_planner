@@ -1,0 +1,43 @@
+/* Agenda semanal: un cuadro de texto por día. Los colores son los de las features de calendario */
+.semana-mes { font-size: 1.6rem; }
+.semana-anio { color: var(--suave); font-weight: 400; }
+.semana { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: .5rem; }
+.semana-dia { display: flex; flex-direction: column; min-width: 0; margin: 0; background: var(--tarjeta);
+  border: 1px solid var(--borde); border-radius: var(--radio); overflow: hidden; }
+.semana-dia-cabecera { display: flex; align-items: baseline; justify-content: center; gap: .35rem; margin: 0; padding: .5rem .4rem;
+  border-bottom: 1px solid var(--borde); color: var(--suave); font-size: .85rem; font-weight: 600; }
+.semana-dia-numero { color: var(--texto); font-family: 'Quicksand', system-ui, sans-serif; font-size: 1.15rem; font-weight: 700; }
+.semana-dia textarea { flex: 1; width: 100%; min-height: 65vh; padding: .55rem .6rem; border: 0; border-radius: 0; background: none;
+  color: var(--texto); font-size: .92rem; line-height: 1.45; resize: none; }
+.semana-dia textarea:focus { outline: none; background: var(--fondo); }
+.semana-dia:focus-within { border-color: var(--primario); }
+.semana-hoy { border-color: var(--primario); }
+.semana-hoy .semana-dia-cabecera { background: var(--primario); border-bottom-color: var(--primario); color: var(--sobre-primario); }
+.semana-hoy .semana-dia-numero { color: var(--sobre-primario); }
+.semana .btn { margin: .4rem; }
+/* En pantalla estrecha los días van uno debajo de otro */
+@media (max-width: 900px) {
+  .semana { grid-template-columns: minmax(0, 1fr); }
+  .semana-dia-cabecera { justify-content: flex-start; padding-left: .7rem; }
+  .semana-dia textarea { min-height: 7rem; }
+}
+
+/* Desplegable de la semana */
+.desplegable { position: relative; }
+.desplegable summary { list-style: none; cursor: pointer; }
+.desplegable summary::-webkit-details-marker { display: none; }
+.desplegable-flecha { margin-left: .35rem; color: var(--suave); font-size: .75em; }
+.desplegable-panel { position: absolute; top: calc(100% + .35rem); right: 0; z-index: 20; width: min(19rem, calc(100vw - 2.4rem)); padding: .6rem;
+  background: var(--tarjeta); border: 1px solid var(--borde); border-radius: var(--radio); box-shadow: 0 6px 18px rgb(0 0 0 / .15); font-size: .88rem; }
+.panel-cabecera { display: grid; grid-template-columns: 2rem 1fr 2rem; align-items: center; margin-bottom: .4rem; text-align: center; }
+.panel-flecha { padding: .15rem 0; border-radius: 6px; color: var(--texto); font-size: 1.1rem; }
+.panel-flecha:hover { background: var(--fondo); text-decoration: none; }
+.panel-fila.actual { background: color-mix(in srgb, var(--primario) 14%, var(--tarjeta)); color: var(--primario); font-weight: 600; }
+.panel-fila { display: grid; grid-template-columns: 2.2rem repeat(7, 1fr); align-items: center; padding: .2rem 0; border-radius: 6px; color: var(--texto); text-align: center; }
+a.panel-fila:hover { background: var(--fondo); text-decoration: none; }
+a.panel-fila.actual:hover { background: color-mix(in srgb, var(--primario) 20%, var(--tarjeta)); }
+.panel-dias { color: var(--suave); font-size: .75rem; font-weight: 600; }
+.panel-numero { color: var(--suave); font-size: .75rem; }
+.panel-fila .otro-mes { color: var(--suave); opacity: .55; }
+.panel-fila .hoy { margin: 0 auto; min-width: 1.5rem; border-radius: 999px; background: var(--primario); color: var(--sobre-primario); font-weight: 700; opacity: 1; }
+.panel-hoy { display: block; margin-top: .4rem; padding: .35rem; border-top: 1px solid var(--borde); color: var(--primario); font-weight: 600; text-align: center; }
